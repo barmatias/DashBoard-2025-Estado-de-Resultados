@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dashboard Financiero 2025</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { background: #020817; }
+    #root { min-height: 100vh; }
+    #loading {
+      position: fixed; inset: 0;
+      background: #020817;
+      display: flex; flex-direction: column;
+      align-items: center; justify-content: center;
+      gap: 16px; z-index: 9999;
+    }
+    #loading .spinner {
+      width: 40px; height: 40px;
+      border: 3px solid #1e293b;
+      border-top-color: #3b82f6;
+      border-radius: 50%;
+      animation: spin 0.8s linear infinite;
+    }
+    #loading p { color: #64748b; font-family: sans-serif; font-size: 14px; }
+    @keyframes spin { to { transform: rotate(360deg); } }
+  </style>
+</head>
+<body>
+
+  <div id="loading">
+    <div class="spinner"></div>
+    <p>Cargando Dashboard Financiero 2025…</p>
+  </div>
+
+  <div id="root"></div>
+
+  <!-- React 18 -->
+  <script src="https://unpkg.com/react@18/umd/react.production.min.js" crossorigin></script>
+  <script src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js" crossorigin></script>
+
+  <!-- Babel (compila JSX en el browser) -->
+  <script src="https://unpkg.com/@babel/standalone@7.23.5/babel.min.js"></script>
+
+  <!-- Recharts -->
+  <script src="https://unpkg.com/recharts@2.10.3/umd/Recharts.js"></script>
+
+  <!-- Dashboard -->
+  <script type="text/babel" src="./dashboard_financiero.jsx"
+          data-presets="react"
+          data-type="module"
+          onload="document.getElementById('loading').style.display='none'">
+  </script>
+
+  <script type="text/babel" data-presets="react">
+    window.addEventListener('load', () => {
+      try {
+        const root = ReactDOM.createRoot(document.getElementById('root'));
+        root.render(<App />);
+        document.getElementById('loading').style.display = 'none';
+      } catch(e) {
+        document.getElementById('loading').innerHTML =
+          '<p style="color:#ef4444;font-family:sans-serif;padding:20px">Error al cargar: ' + e.message + '</p>';
+      }
+    });
+  </script>
+
+</body>
+</html>
